@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <title>Крепление рогатка на сани волокуши 2 шт — комплект | ЧИСТОВ</title>
@@ -562,7 +562,7 @@
         <div class="mount-card-body">
           <h3>Боковое крепление</h3>
           <p>Для мотособак и снегоходов. Рогатка крепится сбоку — удобно для бура и инструмента.</p>
-          <div class="mount-gallery" data-gallery="b" data-count="12" data-prefix="bok/b" data-alt="Боковое крепление">
+          <div class="mount-gallery" data-gallery="b" data-images="1,2,3,4,5,6,7,8,10,11,12" data-prefix="bok/b" data-alt="Боковое крепление">
             <div class="mg-track"><div class="mg-slide" data-zoomable data-group="bok"><img src="bok/b1.jpg" alt="Боковое крепление, фото 1"></div></div>
             <button class="mg-arrow prev" type="button" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
             <button class="mg-arrow next" type="button" aria-label="Следующее фото"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
@@ -792,7 +792,7 @@
           <a href="https://max.ru/u/f9LHodD0cOLiLQxALDD88o6L8XCD14FWQlPVTH_J8rmgT9sYYdNVJjuifXg" target="_blank" rel="noreferrer noopener"><img src="logo/Max_white.png" alt="">MAX</a>
           <a href="https://t.me/V_CHISTOV" target="_blank" rel="noreferrer noopener"><img src="logo/Telegram.png" alt="">Telegram</a>
         </div>
-        <div class="footer-soc-logo"><img src="logo_rus.png" alt="ЧИСТОВ" onerror="this.style.display='none'"></div>
+        <div class="footer-soc-logo"><img src="logo/logo_rus.png" alt="ЧИСТОВ"></div>
       </div>
 
       <div class="footer-col">
@@ -833,7 +833,7 @@
     <p class="form-subtitle">Оставьте имя и телефон — мы свяжемся и уточним детали.</p>
     <div class="form-selected" id="formSelected"></div>
     <form id="orderForm" novalidate>
-        
+
   <input type="hidden" name="subject" value="Новый заказ с сайта всерогатки.рф">
       <div class="form-warning">
         <svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
@@ -1038,7 +1038,12 @@
 
   /* ГАЛЕРЕИ КРЕПЛЕНИЙ */
   document.querySelectorAll('.mount-gallery').forEach(function(gallery){
-    var count = parseInt(gallery.getAttribute('data-count'), 10) || 0;
+    var imageNumbers = (gallery.getAttribute('data-images') || '').split(',').filter(Boolean);
+    var declaredCount = parseInt(gallery.getAttribute('data-count'), 10) || 0;
+    if (!imageNumbers.length){
+      for (var imageNumber = 1; imageNumber <= declaredCount; imageNumber++) imageNumbers.push(String(imageNumber));
+    }
+    var count = imageNumbers.length;
     var prefix = gallery.getAttribute('data-prefix') || '';
     var group = gallery.getAttribute('data-gallery');
     var altBase = gallery.getAttribute('data-alt') || 'Крепление';
@@ -1054,8 +1059,8 @@
         slide.setAttribute('data-zoomable', '');
         slide.setAttribute('data-group', group);
         var im = document.createElement('img');
-        im.src = prefix + i + '.jpg';
-        im.alt = altBase + ', фото ' + i;
+        im.src = prefix + imageNumbers[i - 1] + '.jpg';
+        im.alt = altBase + ', фото ' + imageNumbers[i - 1];
         im.loading = 'lazy';
         im.onerror = function(){ this.closest('.mg-slide').style.display = 'none'; };
         slide.appendChild(im);
