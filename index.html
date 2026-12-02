@@ -434,6 +434,17 @@
     .footer-workshop{font-size:16px;}
     .footer-soc-logo img{height:72px;}
   }
+  /* Первый экран: компактная коммерческая подача */
+  .hero{background:linear-gradient(135deg,#F4F8FC,#EAF2FA);padding-bottom:clamp(24px,4vh,44px);}
+  .hero .hero-sub{margin-bottom:12px;}
+  .hero-start-price{margin-bottom:18px;color:var(--muted);font-size:14px;}
+  .hero-start-price strong{font-size:clamp(26px,3vw,36px);color:var(--text);font-weight:800;}
+  .hero .hero-materials{margin-bottom:10px;}
+  .hero .hero-features{margin-bottom:18px;}
+  .hero .hero-actions .btn{min-width:0;padding:12px 18px;font-size:12px;min-height:48px;}
+  .hero .btn-primary::before{animation:none;}
+  @media(min-width:901px){.hero-start-price{order:3;}}
+  @media(max-width:900px){.hero-start-price{order:3;text-align:center;width:100%;}.hero .hero-badge{order:0;}.hero .hero-actions{gap:8px;}.hero .hero-actions .btn{width:auto;max-width:100%;}}
 </style>
 </head>
 <body>
@@ -496,12 +507,13 @@
   <div class="container">
     <div class="hero-grid">
       <div class="hero-content">
-        <div class="hero-badge">В наличии · отправка в день заказа</div>
+        <div class="hero-badge">Напрямую от производителя</div>
         <h1>
           <span class="heavy">Крепления для ледобура</span>
-          <span class="light">для саней волокуш, снегоходов и мотособак</span>
+          <span class="light">для саней-волокуш, снегоходов и мотобуксировщиков</span>
         </h1>
-        <p class="hero-sub">Зафиксируйте ледобур на время поездки до места рыбалки. Подберите крепление под свою технику. В комплекте две рогатки и крепёж.</p>
+        <p class="hero-sub">Зафиксируйте ледобур на технике и освободите место для снаряжения. Выберите боковое или вертикальное крепление. В комплекте два держателя и крепёж.</p>
+        <p class="hero-start-price"><strong>от 800 ₽</strong> <span>за комплект</span></p>
         <div class="hero-materials hero-chips">
           <span class="hero-chip"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Пластик PETG</span>
           <span class="hero-chip"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Ламинированная фанера</span>
@@ -512,7 +524,7 @@
           <span class="hero-chip"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Мороз до −40 °C</span>
         </div>
         <div class="hero-actions">
-          <a class="btn btn-primary btn-hero-main" href="#prices">Смотреть комплекты и цены</a>
+          <a class="btn btn-primary btn-hero-main" href="#prices">Выбрать комплект</a>
           <a class="btn btn-secondary" href="#compatibility">Проверить совместимость</a>
         </div>
       </div>
