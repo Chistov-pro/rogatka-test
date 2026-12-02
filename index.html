@@ -871,8 +871,8 @@
         <div>Внимание: стандартный вариант (95 мм) подходит только для <strong>однозаходных</strong> шнеков. Для двузаходных нужна версия 105 мм (изготовим под заказ).</div>
       </div>
       <div class="form-group">
-        <label for="fName">Имя</label>
-        <input type="text" id="fName" name="name" placeholder="Как к вам обращаться" required autocomplete="name">
+        <label for="fName">Имя (необязательно)</label>
+        <input type="text" id="fName" name="name" placeholder="Как к вам обращаться" autocomplete="name">
       </div>
       <div class="form-group">
         <label for="fPhone">Телефон</label>
@@ -1034,33 +1034,25 @@
   var slides = track.querySelectorAll('.hero-slide');
   var dots = document.querySelectorAll('.slider-dot');
   var currentSlide = 0;
-  var slideInterval;
-  var heroPaused = false;
   function goToSlide(index){
     currentSlide = (index + slides.length) % slides.length;
     slides.forEach(function(slide, i){ slide.inert = i !== currentSlide; });
     track.style.transform = 'translateX(-' + (currentSlide * 100) + '%)';
     dots.forEach(function(dot, i){ dot.classList.toggle('active', i === currentSlide); });
   }
-  function startAutoplay(){ stopAutoplay(); if (!heroPaused && !matchMedia('(prefers-reduced-motion: reduce)').matches) slideInterval = setInterval(function(){ goToSlide(currentSlide + 1); }, 4000); }
-  function stopAutoplay(){ clearInterval(slideInterval); }
   dots.forEach(function(dot, i){
-    dot.addEventListener('click', function(){ goToSlide(i); startAutoplay(); });
+    dot.addEventListener('click', function(){ goToSlide(i); });
   });
   var heroPrev = document.getElementById('heroPrev');
   var heroNext = document.getElementById('heroNext');
-  if (heroPrev) heroPrev.addEventListener('click', function(e){ e.stopPropagation(); goToSlide(currentSlide - 1); startAutoplay(); });
-  if (heroNext) heroNext.addEventListener('click', function(e){ e.stopPropagation(); goToSlide(currentSlide + 1); startAutoplay(); });
-  heroSlider.addEventListener('mouseenter', function(){ heroPaused = true; stopAutoplay(); });
-  heroSlider.addEventListener('mouseleave', function(){ heroPaused = false; startAutoplay(); });
+  if (heroPrev) heroPrev.addEventListener('click', function(e){ e.stopPropagation(); goToSlide(currentSlide - 1); });
+  if (heroNext) heroNext.addEventListener('click', function(e){ e.stopPropagation(); goToSlide(currentSlide + 1); });
 
   /* свайп хиро */
   bindSwipe(heroSlider, function(dir){
     if (dir > 0) goToSlide(currentSlide + 1); else goToSlide(currentSlide - 1);
-    if (!heroPaused) startAutoplay();
   });
   goToSlide(0);
-  startAutoplay();
 
   /* Универсальный свайп */
   function bindSwipe(el, onSwipe){
@@ -1135,7 +1127,7 @@
         slide.setAttribute('data-zoomable', '');
         slide.setAttribute('data-group', group);
         var im = document.createElement('img');
-        im.src = imageFiles[i - 1];
+        im.dataset.src = imageFiles[i - 1];
         im.alt = altBase + ', фото ' + i;
         im.loading = 'lazy';
         im.onerror = function(){ this.closest('.mg-slide').style.display = 'none'; };
@@ -1152,6 +1144,8 @@
 
     function go(n){
       idx = (n + count) % count;
+      var activeImage = trackEl.children[idx].querySelector('img[data-src]');
+      if (activeImage && !activeImage.hasAttribute('src')) activeImage.src = activeImage.dataset.src;
       Array.prototype.forEach.call(trackEl.children, function(slide, i){ slide.inert = i !== idx; });
       if (video && idx !== count - 1) video.pause();
       trackEl.style.transform = 'translateX(-' + (idx * 100) + '%)';
@@ -1184,7 +1178,7 @@
         var srcs = [];
         Array.prototype.forEach.call(groupEls, function(x){
           var i2 = x.tagName === 'IMG' ? x : x.querySelector('img');
-          if (i2 && i2.src) srcs.push(i2.src);
+          if (i2) srcs.push(new URL(i2.dataset.src || i2.src, document.baseURI).href);
         });
         openLightbox(srcs, srcs.indexOf(img.src) >= 0 ? srcs.indexOf(img.src) : 0);
       });
@@ -1307,7 +1301,7 @@
     lastFocused = document.activeElement;
     formOverlay.classList.add('active');
     document.body.style.overflow = 'hidden';
-    setTimeout(function(){ document.getElementById('fName').focus(); }, 60);
+    formClose.focus();
   }
   function closeForm(){
     formOverlay.classList.remove('active');
@@ -1324,7 +1318,7 @@
   });
 
   function checkValid(){
-    var ok = document.getElementById('fName').value.trim() && document.getElementById('fPhone').value.trim() && fConsent.checked;
+    var ok = document.getElementById('fPhone').value.trim() && fConsent.checked;
     formSubmit.disabled = !ok;
   }
   orderForm.addEventListener('input', function(e){
