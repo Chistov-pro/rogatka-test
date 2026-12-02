@@ -454,6 +454,13 @@
   #prices-section .price-card .btn{min-height:48px;}
   .catalog-help{margin-top:20px;color:var(--muted);font-size:14px;}
   .catalog-help a{color:var(--ice-dark);text-decoration:underline;text-underline-offset:3px;}
+  .compat-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+  .compat-options .mat-card{display:flex;flex-direction:column;gap:12px;}
+  .compat-options .mat-card h3{margin:0;}
+  .compat-options .mat-card .btn{margin-top:auto;min-height:48px;padding:12px 16px;font-size:12px;}
+  .compat-shank{margin-top:16px;}
+  .compat-shank a{color:var(--ice-dark);text-decoration:underline;}
+  @media(max-width:600px){.compat-options{grid-template-columns:1fr;}.compat-options .mat-card,.compat-shank{padding:20px;}}
 </style>
 </head>
 <body>
@@ -578,10 +585,12 @@
     <div class="section-head reveal" style="margin-bottom:20px;">
       <h2 class="section-title anchor" id="compatibility">Как подобрать крепление</h2>
     </div>
-    <div class="mat-card compatibility">
-      <p><strong>Сани-волокуши:</strong> вертикальный вариант, бур фиксируется сверху.</p>
-      <p><strong>Снегоход или мотобуксировщик:</strong> боковой вариант.</p>
-      <p><strong>Проверьте шнек:</strong> стандартный вариант 95 мм предназначен для однозаходного шнека. Для двузаходного предусмотрен вариант 105 мм под заказ. Если сомневаетесь, <a href="#order">уточните совместимость и место установки у мастерской</a>.</p>
+    <div class="compatibility">
+      <div class="compat-options">
+        <article class="mat-card"><h3>Сани-волокуши</h3><p>Вертикальное крепление: ледобур фиксируется сверху.</p><button type="button" class="btn btn-primary" data-chooser="vertical">Выбрать вертикальное</button></article>
+        <article class="mat-card"><h3>Снегоход или мотобуксировщик</h3><p>Боковое крепление: держатели устанавливаются сбоку.</p><button type="button" class="btn btn-primary" data-chooser="side">Выбрать боковое</button></article>
+      </div>
+      <div class="mat-card compat-shank"><h3>Проверьте тип шнека</h3><p><strong>95 мм</strong> — стандартный вариант для однозаходного шнека.</p><p><strong>105 мм</strong> — для двузаходного шнека, под заказ.</p><p>Не уверены в совместимости? <a href="#order">Получите консультацию перед заказом.</a></p></div>
     </div>
   </div>
 </section>
@@ -893,7 +902,7 @@
         <input type="text" id="fName" name="name" placeholder="Как к вам обращаться" autocomplete="name">
       </div>
       <div class="form-group">
-        <label for="fPhone">Телефон</label>
+        <label for="fPhone">Телефон для связи</label>
         <input type="tel" id="fPhone" name="phone" placeholder="+7 ___ ___ __ __" required autocomplete="tel">
       </div>
       <div class="form-consent">
@@ -902,7 +911,8 @@
           <span>Согласен на обработку персональных данных и принимаю <a href="privacy.html" target="_blank" rel="noreferrer noopener">политику конфиденциальности</a></span>
         </label>
       </div>
-      <button type="submit" class="form-submit" id="formSubmit" disabled>Купить</button>
+      <button type="submit" class="form-submit" id="formSubmit" disabled>Отправить заявку</button>
+      <p class="form-after">После заявки уточним совместимость, доставку и оплату.</p>
       <p class="form-after" id="formStatus" role="status"></p>
     </form>
   </div>
