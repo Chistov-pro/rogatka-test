@@ -15,6 +15,10 @@
 <meta property="og:description" content="Крепления-рогатки для ледобура на сани-волокуши, снегоход и мотобуксировщик. Боковые и вертикальные комплекты из PETG и фанеры от 800 ₽. От производителя.">
 <meta property="og:url" content="https://chistov-pro.github.io/rogatka-test/">
 <meta property="og:image" content="https://chistov-pro.github.io/rogatka-test/bok/petg/2.webp">
+<meta property="og:image:alt" content="Два боковых крепления для ледобура из PETG с крепежом">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1920">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -115,6 +119,7 @@
   .hero-slider-track{display:flex;transition:transform .5s cubic-bezier(.2,.8,.2,1);height:100%;}
   .hero-slide{flex:0 0 100%;height:100%;position:relative;cursor:zoom-in;}
   .hero-slide img{width:100%;height:100%;object-fit:contain;padding:18px;}
+  .hero-slide picture{display:contents;}
   .hero-slide-tag{position:absolute;top:12px;left:12px;right:auto;max-width:calc(100% - 24px);background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-radius:12px;padding:6px 11px;font-size:11.5px;font-weight:700;color:var(--ice-dark);letter-spacing:.02em;line-height:1.2;box-shadow:0 6px 18px -10px rgba(14,34,51,.3);z-index:2;}
   .hero-slide-price{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-radius:12px;padding:8px 12px;display:flex;align-items:baseline;gap:4px;box-shadow:0 10px 26px -14px rgba(14,34,51,.4);z-index:2;}
   .hero-slide-price strong{font-family:var(--font-accent);font-size:17px;line-height:1;color:var(--accent-dark);}
@@ -302,6 +307,13 @@
   .form-consent-label.is-invalid{color:#DC2626;}
   .form-consent-label.is-invalid input[type="checkbox"]{outline:2px solid #DC2626;outline-offset:2px;border-radius:3px;}
   .form-after{font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:14px;text-align:center;}
+  .form-size{border:1px solid var(--line);border-radius:12px;padding:8px 12px 12px;margin:12px 0;}
+  .form-size label{display:flex;align-items:center;gap:8px;min-height:44px;}
+  .form-size legend{font-weight:700;padding:0 4px;}
+  .form-overlay,.chooser-overlay{padding-bottom:54px;}
+  .form-modal,.chooser{max-height:100%;}
+  .float-phone{bottom:48px;}
+  .btn-primary::before,.form-submit::before{display:none;}
   .form-warning{background:#FFF4EC;border:1px solid #FFD9C2;border-radius:10px;padding:12px 14px;font-size:12.5px;line-height:1.45;color:#8A3B0C;display:flex;gap:10px;align-items:flex-start;margin-bottom:16px;}
   .form-warning svg{width:18px;height:18px;fill:none;stroke:var(--accent-dark);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;margin-top:1px;}
   .thanks-overlay{display:none;position:fixed;inset:0;background:rgba(14,34,51,.55);z-index:10001;justify-content:center;align-items:center;padding:20px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
@@ -561,7 +573,10 @@
           <div class="hero-slider-track" id="heroSliderTrack">
             <div class="hero-slide" data-zoomable data-group="hero">
               <span class="hero-slide-tag">Вертикальное · пластик</span>
-              <img src="hero-vertical-plastik.jpg" srcset="preview-images/hero-vertical-plastik.webp" fetchpriority="high" alt="Вертикальное крепление для ледобура из PETG">
+              <picture>
+                <source media="(max-width: 600px)" srcset="preview-images/hero-vertical-plastik-mobile.webp">
+                <img src="hero-vertical-plastik.jpg" srcset="preview-images/hero-vertical-plastik.webp" width="960" height="960" fetchpriority="high" alt="Вертикальное крепление для ледобура из PETG">
+              </picture>
               <div class="hero-slide-price"><strong>1 050 ₽</strong><span>/ комплект</span></div>
             </div>
             <div class="hero-slide" data-zoomable data-group="hero">
@@ -790,7 +805,7 @@
       <h2 class="section-title" style="font-size:clamp(26px,3.6vw,42px);">Как оплатить заказ</h2>
     </div>
     <div class="mat-card reveal">
-      <h3><svg style="width:22px;height:22px;stroke:var(--ice);fill:none;stroke-width:2;margin-right:8px;" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></h3>
+      <h3>Способы оплаты</h3>
       <p><strong>Безналично</strong> — СБП по QR-коду или по ссылке<br><strong>Наличными</strong> — при получении на производстве в Электростали</p>
       <div class="mat-note">Условия возврата зависят от товара и способа покупки. Ваши права сохраняются в соответствии с законодательством РФ.</div>
     </div>
@@ -803,7 +818,7 @@
       <h2 class="section-title" style="font-size:clamp(26px,3.6vw,42px);">Как получить заказ</h2>
     </div>
     <div class="mat-card reveal">
-      <h3><svg style="width:22px;height:22px;stroke:var(--ice);fill:none;stroke-width:2;margin-right:8px;" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></h3>
+      <h3>Самовывоз и доставка</h3>
       <p><strong>Самовывоз:</strong> Электросталь, ул. Пионерская, 24<br><strong>OZON</strong> доставка в пункт выдачи, оплачивается отдельно по тарифам OZON — ориентировочно ~200 ₽<br><strong>Курьером Яндекс доставки:</strong> оплачивается отдельно по тарифам сервиса доставки</p>
       <div class="mat-note">Срок отправки и точную стоимость доставки уточним при оформлении заказа.</div>
     </div>
@@ -919,8 +934,13 @@
   <input type="hidden" name="subject" value="Новый заказ с сайта всерогатки.рф">
       <div class="form-warning">
         <svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
-        <div>Внимание: стандартный вариант (95 мм) подходит только для <strong>однозаходных</strong> шнеков. Для двузаходных нужна версия 105 мм (изготовим под заказ).</div>
+        <div>Размер 105 мм изготавливается под заказ. Совместимость и стоимость уточняются в мастерской.</div>
       </div>
+      <fieldset class="form-size">
+        <legend>Размер крепления</legend>
+        <label><input type="radio" name="size" value="95" required> 95 мм · однозаходный шнек</label>
+        <label><input type="radio" name="size" value="105" required> 105 мм · двузаходный шнек</label>
+      </fieldset>
       <div class="form-group">
         <label for="fName">Имя (необязательно)</label>
         <input type="text" id="fName" name="name" placeholder="Как к вам обращаться" autocomplete="name">
@@ -928,6 +948,7 @@
       <div class="form-group">
         <label for="fPhone">Телефон для связи</label>
         <input type="tel" id="fPhone" name="phone" placeholder="+7 ___ ___ __ __" required autocomplete="tel">
+        <p id="phoneHint" class="form-after" hidden>Введите номер телефона из 10–15 цифр. Можно использовать +, пробелы, скобки и дефисы.</p>
       </div>
       <div class="form-consent">
         <label class="form-consent-label" id="consentLabel">
@@ -936,7 +957,6 @@
         </label>
       </div>
       <button type="submit" class="form-submit" id="formSubmit" disabled>Отправить заявку</button>
-      <p class="form-after">После заявки уточним совместимость, доставку и оплату.</p>
       <p class="form-after" id="formStatus" role="status"></p>
     </form>
   </div>
@@ -963,26 +983,17 @@
   </div>
 </div>
 
+<script src="analytics.js"></script>
 <script>
 (function(){
   'use strict';
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
-  var campaign = {};
-  var query = new URLSearchParams(location.search);
-  ['source','medium','campaign','content','term'].forEach(function(field){
-    var key = 'utm_' + field;
-    if (query.has(key)) campaign[key] = query.get(key).slice(0, 120);
-  });
-  function shopEvent(name, product){
-    document.dispatchEvent(new CustomEvent('chistov:shop', {
-      detail: {name:name, product:product || null, campaign:campaign}
-    }));
-  }
+  var shopEvent = window.ChistovShop ? window.ChistovShop.track : function(){};
   if ('IntersectionObserver' in window){
     var productObserver = new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
-        if (!entry.isIntersecting) return;
+        if (entry.intersectionRatio < 0.5) return;
         shopEvent('view_product', entry.target.querySelector('[data-buy]').dataset.buy);
         productObserver.unobserve(entry.target);
       });
@@ -990,8 +1001,13 @@
     document.querySelectorAll('.price-card').forEach(function(card){ productObserver.observe(card); });
   }
   document.addEventListener('click', function(e){
-    var contact = e.target.closest('a[href^="tel:"],a[href^="mailto:"],a[href^="https://t.me/"],a[href^="https://wa.me/"],a[href^="https://max.ru/"]');
-    if (contact) shopEvent('contact_click');
+    var link = e.target.closest('a[href]');
+    if (!link) return;
+    var href = link.getAttribute('href');
+    if (href.startsWith('tel:')) shopEvent('phone_click');
+    if (/^https:\/\/(t\.me|wa\.me|max\.ru)\//.test(href)) shopEvent('messenger_click');
+    if (href === '#order' || href.startsWith('mailto:')) shopEvent('contacts_click');
+    if (href === '#compatibility') shopEvent('check_compatibility');
   });
 
   var PRODUCTS = {
@@ -1089,7 +1105,7 @@
   function goToSlide(index){
     currentSlide = (index + slides.length) % slides.length;
     slides.forEach(function(slide, i){ slide.inert = i !== currentSlide; });
-    track.style.transform = 'translateX(-' + (currentSlide * 100) + '%)';
+    track.style.transform = currentSlide ? 'translateX(-' + (currentSlide * 100) + '%)' : '';
     dots.forEach(function(dot, i){ dot.classList.toggle('active', i === currentSlide); });
   }
   dots.forEach(function(dot, i){
@@ -1170,6 +1186,7 @@
         video.controls = true;
         video.playsInline = true;
         video.preload = 'none';
+        video.addEventListener('playing', function(){ shopEvent('play_video', 'side:plastik'); }, {once:true});
         video.setAttribute('aria-label', 'Видеообзор бокового крепления PETG');
         videoSlide.appendChild(video);
         trackEl.appendChild(videoSlide);
@@ -1314,7 +1331,8 @@
   document.querySelectorAll('[data-buy]').forEach(function(b){
     b.addEventListener('click', function(e){
       e.preventDefault();
-      openForm([b.getAttribute('data-buy')]);
+      shopEvent('select_variant', b.dataset.buy);
+      openForm([b.dataset.buy]);
     });
   });
   if (chooserClose) chooserClose.addEventListener('click', closeChooser);
@@ -1329,6 +1347,8 @@
   var consentLabel = document.getElementById('consentLabel');
   var formSelected = document.getElementById('formSelected');
   var formStatus = document.getElementById('formStatus');
+  var phone = document.getElementById('fPhone');
+  var phoneHint = document.getElementById('phoneHint');
   var selectedProduct = null;
   var formStarted = false;
   var thanksOverlay = document.getElementById('thanksOverlay');
@@ -1337,6 +1357,10 @@
   function openForm(keys){
     selectedProduct = keys && keys[0];
     formStarted = false;
+    orderForm.reset();
+    phoneHint.hidden = true;
+    phone.removeAttribute('aria-invalid');
+    checkValid();
     formStatus.textContent = '';
     shopEvent('order_click', selectedProduct);
     var lines = (keys || []).map(function(k){
@@ -1352,6 +1376,7 @@
     }
     lastFocused = document.activeElement;
     formOverlay.classList.add('active');
+    shopEvent('open_order_form', selectedProduct);
     document.body.style.overflow = 'hidden';
     formClose.focus();
   }
@@ -1370,8 +1395,12 @@
   });
 
   function checkValid(){
-    var ok = document.getElementById('fPhone').value.trim() && fConsent.checked;
-    formSubmit.disabled = !ok;
+    var digits = phone.value.replace(/\D/g, '');
+    var valid = /^\+?[\d\s()-]+$/.test(phone.value.trim()) && digits.length >= 10 && digits.length <= 15;
+    phoneHint.hidden = !phone.value.trim() || valid;
+    phone.setAttribute('aria-describedby', 'phoneHint');
+    phone.setAttribute('aria-invalid', String(!phoneHint.hidden));
+    formSubmit.disabled = !valid || !fConsent.checked || !orderForm.elements.size.value;
   }
   orderForm.addEventListener('input', function(e){
     if (!formStarted && e.target.matches('[type="text"],[type="tel"]')){
@@ -1380,7 +1409,10 @@
     }
     checkValid();
   });
-  orderForm.addEventListener('change', checkValid);
+  orderForm.addEventListener('change', function(e){
+    if (e.target.name === 'size') shopEvent('select_size', selectedProduct, e.target.value);
+    checkValid();
+  });
   fConsent.addEventListener('change', function(){
     consentLabel.classList.toggle('is-invalid', !fConsent.checked && orderForm.dataset.tried === '1');
     checkValid();
@@ -1388,6 +1420,8 @@
 
   orderForm.addEventListener('submit', function(e){
     e.preventDefault();
+    checkValid();
+    if (formSubmit.disabled) return;
     formStatus.textContent = 'Тест завершён. Заявка не отправлена.';
   });
 
@@ -1413,6 +1447,7 @@
     lbCounter.textContent = currentGroup.length > 1 ? (currentIdx + 1) + ' / ' + currentGroup.length : '';
   }
   function openLightbox(group, idx){
+    shopEvent('open_gallery');
     currentGroup = group || [];
     currentIdx = idx || 0;
     lbImg.classList.remove('loaded');
