@@ -125,6 +125,8 @@
   .mg-track{display:flex;height:100%;transition:transform .5s cubic-bezier(.2,.8,.2,1);}
   .mg-slide{flex:0 0 100%;height:100%;cursor:zoom-in;}
   .mg-slide img{width:100%;height:100%;object-fit:contain;padding:10px;pointer-events:none;}
+  .mg-video{display:flex;justify-content:center;cursor:auto;}
+  .mg-video video{max-width:100%;height:100%;}
   .mg-arrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);color:var(--ice-dark);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3;backdrop-filter:blur(4px);transition:background .25s ease,transform .25s ease;}
   .mg-arrow:hover{background:rgba(255,255,255,.92);transform:translateY(-50%) scale(1.06);}
   .mg-arrow svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
@@ -263,6 +265,7 @@
   .form-modal h3{font-family:var(--font-accent);font-size:24px;font-weight:700;color:var(--text);margin-bottom:6px;letter-spacing:-.02em;}
   .form-subtitle{font-size:14px;color:var(--muted);margin-bottom:18px;line-height:1.45;}
   .form-selected{font-size:13px;font-weight:600;color:var(--ice-dark);background:var(--frost);border-radius:10px;padding:10px 12px;margin-bottom:16px;line-height:1.4;}
+  .form-selected img{width:64px;height:64px;object-fit:contain;vertical-align:middle;margin-right:10px;border-radius:6px;}
   .form-group{margin-bottom:16px;}
   .form-group label{display:block;font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px;}
   .form-group input{width:100%;padding:12px 14px;font-family:var(--font-main);font-size:14.5px;border:1.5px solid var(--line);border-radius:10px;background:#F7FAFD;color:var(--text);transition:border-color .25s ease,box-shadow .25s ease;outline:none;}
@@ -506,7 +509,7 @@
             </div>
             <div class="hero-slide" data-zoomable data-group="hero">
               <span class="hero-slide-tag">Боковое · пластик</span>
-              <img src="hero-bokovoe-plastik.jpg" alt="Боковое крепление, пластик">
+              <img src="bok/petg/1.webp" alt="Комплект боковых креплений PETG под углом">
               <div class="hero-slide-price"><strong>1 250 ₽</strong><span>/ комплект</span></div>
             </div>
             <div class="hero-slide" data-zoomable data-group="hero">
@@ -562,8 +565,8 @@
         <div class="mount-card-body">
           <h3>Боковое крепление</h3>
           <p>Для мотособак и снегоходов. Рогатка крепится сбоку — удобно для бура и инструмента.</p>
-          <div class="mount-gallery" data-gallery="b" data-images="1,2,3,4,5,6,7,8,10,11,12" data-prefix="bok/b" data-alt="Боковое крепление">
-            <div class="mg-track"><div class="mg-slide" data-zoomable data-group="bok"><img src="bok/b1.jpg" alt="Боковое крепление, фото 1"></div></div>
+          <div class="mount-gallery" data-gallery="b" data-files="bok/petg/1.webp,bok/petg/2.webp,bok/petg/3.webp,bok/petg/4.webp,bok/petg/5.webp,bok/petg/6.webp,bok/petg/7.webp,bok/petg/8.webp,bok/petg/9.webp,bok/petg/10.webp,bok/b7.jpg,bok/b8.jpg,bok/b10.jpg,bok/b11.jpg,bok/b12.jpg" data-alt="Боковое крепление" data-video="bok/petg/detail.mp4">
+            <div class="mg-track"><div class="mg-slide" data-zoomable data-group="b"><img src="bok/petg/1.webp" alt="Комплект боковых креплений PETG под углом"></div></div>
             <button class="mg-arrow prev" type="button" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
             <button class="mg-arrow next" type="button" aria-label="Следующее фото"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
             <div class="mg-dots"></div>
@@ -606,7 +609,7 @@
     </div>
     <div class="price-grid">
       <div class="price-card reveal">
-        <div class="pc-img-wrap" data-zoomable data-group="hero"><img src="hero-bokovoe-plastik.jpg" alt="Боковое пластик"></div>
+        <div class="pc-img-wrap" data-zoomable data-group="hero"><img src="bok/petg/2.webp" alt="Комплект боковых креплений PETG: две детали, болты, шайбы и шнуры"></div>
         <div class="pc-body">
           <div class="pc-type">для снегоходов и мотособак</div>
           <h3>Боковое крепление, PETG</h3>
@@ -892,7 +895,7 @@
       fanera:  { title:'Вертикальное крепление, фанера', sub:'для саней-волокуш', price:'800 ₽', img:'hero-vertical-fanera.jpg', product:'Вертикальное крепление · фанера — 800 ₽' }
     },
     side: {
-      plastik: { title:'Боковое крепление, PETG', sub:'для снегоходов и мотособак', price:'1 250 ₽', img:'hero-bokovoe-plastik.jpg', product:'Боковое крепление · пластик — 1 250 ₽' },
+      plastik: { title:'Боковое крепление, PETG', sub:'для снегоходов и мотособак', price:'1 250 ₽', img:'bok/petg/2.webp', product:'Боковое крепление · пластик — 1 250 ₽' },
       fanera:  { title:'Боковое крепление, фанера', sub:'для снегоходов и мотособак', price:'950 ₽', img:'hero-bokovoe-fanera.jpg', product:'Боковое крепление · фанера — 950 ₽' }
     }
   };
@@ -1043,8 +1046,13 @@
     if (!imageNumbers.length){
       for (var imageNumber = 1; imageNumber <= declaredCount; imageNumber++) imageNumbers.push(String(imageNumber));
     }
-    var count = imageNumbers.length;
+    var videoSrc = gallery.getAttribute('data-video');
     var prefix = gallery.getAttribute('data-prefix') || '';
+    var imageFiles = (gallery.getAttribute('data-files') || '').split(',').filter(Boolean);
+    if (!imageFiles.length){
+      imageFiles = imageNumbers.map(function(number){ return prefix + number + '.jpg'; });
+    }
+    var count = imageFiles.length + (videoSrc ? 1 : 0);
     var group = gallery.getAttribute('data-gallery');
     var altBase = gallery.getAttribute('data-alt') || 'Крепление';
     var trackEl = gallery.querySelector('.mg-track');
@@ -1052,15 +1060,28 @@
     var idx = 0, timer = null, paused = false;
     if (!count) return;
 
+    var video;
     for (var i = 1; i <= count; i++){
-      if (i > 1){
+      if (videoSrc && i === count){
+        var videoSlide = document.createElement('div');
+        videoSlide.className = 'mg-slide mg-video';
+        video = document.createElement('video');
+        video.src = videoSrc;
+        video.poster = 'bok/petg/6.webp';
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = 'none';
+        video.setAttribute('aria-label', 'Видеообзор бокового крепления PETG');
+        videoSlide.appendChild(video);
+        trackEl.appendChild(videoSlide);
+      } else if (i > 1){
         var slide = document.createElement('div');
         slide.className = 'mg-slide';
         slide.setAttribute('data-zoomable', '');
         slide.setAttribute('data-group', group);
         var im = document.createElement('img');
-        im.src = prefix + imageNumbers[i - 1] + '.jpg';
-        im.alt = altBase + ', фото ' + imageNumbers[i - 1];
+        im.src = imageFiles[i - 1];
+        im.alt = altBase + ', фото ' + i;
         im.loading = 'lazy';
         im.onerror = function(){ this.closest('.mg-slide').style.display = 'none'; };
         slide.appendChild(im);
@@ -1076,10 +1097,11 @@
 
     function go(n){
       idx = (n + count) % count;
+      if (video && idx !== count - 1) video.pause();
       trackEl.style.transform = 'translateX(-' + (idx * 100) + '%)';
       dotsWrap.querySelectorAll('.mg-dot').forEach(function(d, i){ d.classList.toggle('active', i === idx); });
     }
-    function start(){ stop(); if (count > 1 && !paused) timer = setInterval(function(){ go(idx + 1); }, 3500); }
+    function start(){ stop(); if (!video && count > 1 && !paused) timer = setInterval(function(){ go(idx + 1); }, 3500); }
     function stop(){ clearInterval(timer); }
 
     gallery.querySelectorAll('.mg-arrow.prev').forEach(function(a){
@@ -1211,6 +1233,12 @@
       return PRODUCTS[parts[0]][parts[1]].product;
     });
     formSelected.textContent = lines.length ? lines.join(' + ') : 'Вариант уточним при звонке';
+    if (keys && keys.indexOf('side:plastik') !== -1){
+      var photo = document.createElement('img');
+      photo.src = PRODUCTS.side.plastik.img;
+      photo.alt = '';
+      formSelected.prepend(photo);
+    }
     lastFocused = document.activeElement;
     formOverlay.classList.add('active');
     document.body.style.overflow = 'hidden';
