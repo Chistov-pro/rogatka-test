@@ -4,20 +4,33 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Крепление рогатка на сани волокуши 2 шт — комплект | ЧИСТОВ</title>
+<title>Крепления для ледобура на сани, снегоход и мотобуксировщик | ЧИСТОВ</title>
+<meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="favicon.png" type="image/png">
-<meta name="description" content="Крепление-рогатка для бура на сани волокуши, снегоходы и мотособаки. Комплект 2 шт со всеми креплениями. Пластик PETG или ламинированная фанера 24 мм.">
+<meta name="description" content="Крепления-рогатки для перевозки ледобура. Вертикальные для саней-волокуш и боковые для снегоходов и мотобуксировщиков. Комплект из двух креплений, PETG или фанера.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Manrope:wght@400;500;600;700&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type":"Organization","@id":"#manufacturer","name":"ЧИСТОВ","legalName":"ИП Чистов Владимир Геннадьевич","taxID":"234601800155","telephone":"+7 929 621 52 15","address":{"@type":"PostalAddress","addressLocality":"Электросталь","streetAddress":"ул. Пионерская, 24","addressCountry":"RU"}},
+    {"@type":"Product","@id":"#side-petg","name":"Боковое крепление для ледобура, PETG","image":"bok/petg/2.webp","manufacturer":{"@id":"#manufacturer"},"offers":{"@type":"Offer","price":"1250","priceCurrency":"RUB"}},
+    {"@type":"Product","@id":"#side-plywood","name":"Боковое крепление для ледобура, фанера","image":"hero-bokovoe-fanera.jpg","manufacturer":{"@id":"#manufacturer"},"offers":{"@type":"Offer","price":"950","priceCurrency":"RUB"}},
+    {"@type":"Product","@id":"#vertical-petg","name":"Вертикальное крепление для ледобура, PETG","image":"hero-vertical-plastik.jpg","manufacturer":{"@id":"#manufacturer"},"offers":{"@type":"Offer","price":"1050","priceCurrency":"RUB"}},
+    {"@type":"Product","@id":"#vertical-plywood","name":"Вертикальное крепление для ледобура, фанера","image":"hero-vertical-fanera.jpg","manufacturer":{"@id":"#manufacturer"},"offers":{"@type":"Offer","price":"800","priceCurrency":"RUB"}}
+  ]
+}
+</script>
 <style>
   :root{
     --bg:#F4F8FC;--bg-soft:#EAF2FA;--card:#FFFFFF;--text:#0E2233;--muted:#5A7184;--line:#DCE7F0;
     --ice:#2E7DD1;--ice-dark:#1B5FA8;--ice-light:#7FB6EA;--frost:#E8F3FC;--accent:#F26A21;--accent-dark:#D9540F;
     --grad:linear-gradient(135deg,#2E7DD1 0%,#4C9BE0 55%,#7FB6EA 100%);
     --grad-accent:linear-gradient(135deg,#F26A21 0%,#FF8A4C 100%);
-    --font-main:'Montserrat',Arial,sans-serif;--font-accent:'Rubik','Montserrat',sans-serif;--font-alt:'Manrope','Montserrat',sans-serif;
+    --font-main:'Manrope',Arial,sans-serif;--font-accent:var(--font-main);--font-alt:var(--font-main);
     --container-padding:clamp(16px,4vw,40px);--header-height:clamp(64px,9vh,84px);--radius:20px;
     --shadow-card:0 18px 50px -24px rgba(14,34,51,.18),0 6px 18px -12px rgba(14,34,51,.10);
     --shadow-hover:0 28px 70px -30px rgba(46,125,209,.35),0 10px 30px -18px rgba(14,34,51,.18);
@@ -29,7 +42,7 @@
   a{color:inherit;text-decoration:none;}
   ul{list-style:none;}
   .container{max-width:1280px;margin:0 auto;padding:0 var(--container-padding);width:100%;}
-  .bg-snow{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:url('cta-bg.jpg');background-size:cover;background-position:center;background-attachment:fixed;}
+  .bg-snow{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:url('preview-images/snow.webp');background-size:cover;background-position:center;}
   .bg-snow::before{content:'';position:absolute;inset:0;background:rgba(244,248,252,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
   section,.footer{position:relative;z-index:1;}
   .anchor{scroll-margin-top:calc(var(--header-height) + 18px);}
@@ -315,6 +328,11 @@
 
   .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);}
   .reveal.visible{opacity:1;transform:translateY(0);}
+  :focus-visible{outline:3px solid var(--ice-dark);outline-offset:3px;}
+  .compatibility{margin-bottom:20px;}
+  .compatibility p+p{margin-top:8px;}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+  @media(max-width:600px){.hero .hero-actions{order:3}.hero .hero-badge{order:1}.bg-snow{background-image:none}.bg-snow::before{backdrop-filter:none}}
 
   @media (max-width:1180px){.price-grid{grid-template-columns:repeat(2,1fr);}}
 
@@ -417,7 +435,6 @@
     .footer-soc-logo img{height:72px;}
   }
 </style>
-<meta name="robots" content="noindex,nofollow">
 </head>
 <body>
 <div style="position:fixed;bottom:0;left:0;right:0;background:#a64000;color:white;text-align:center;padding:6px;z-index:99999;pointer-events:none">ТЕСТОВАЯ ВЕРСИЯ — заказы не отправляются</div>
@@ -481,10 +498,10 @@
       <div class="hero-content">
         <div class="hero-badge">В наличии · отправка в день заказа</div>
         <h1>
-          <span class="heavy">Крепление рогатка</span>
+          <span class="heavy">Крепления для ледобура</span>
           <span class="light">для саней волокуш, снегоходов и мотособак</span>
         </h1>
-        <p class="hero-sub">Надёжно фиксирует бур для зимней рыбалки. В комплекте 2 шт со всеми креплениями. Пластик PETG или ламинированная фанера 24 мм.</p>
+        <p class="hero-sub">Зафиксируйте ледобур на время поездки до места рыбалки. Подберите крепление под свою технику. В комплекте две рогатки и крепёж.</p>
         <div class="hero-materials hero-chips">
           <span class="hero-chip"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Пластик PETG</span>
           <span class="hero-chip"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Ламинированная фанера</span>
@@ -495,7 +512,8 @@
           <span class="hero-chip"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Мороз до −40 °C</span>
         </div>
         <div class="hero-actions">
-          <button class="btn btn-primary btn-hero-main" data-chooser="all">Купить комплект</button>
+          <a class="btn btn-primary btn-hero-main" href="#prices">Смотреть комплекты и цены</a>
+          <a class="btn btn-secondary" href="#compatibility">Проверить совместимость</a>
         </div>
       </div>
 
@@ -504,22 +522,22 @@
           <div class="hero-slider-track" id="heroSliderTrack">
             <div class="hero-slide" data-zoomable data-group="hero">
               <span class="hero-slide-tag">Вертикальное · пластик</span>
-              <img src="hero-vertical-plastik.jpg" alt="Вертикальное крепление, пластик">
+              <img src="hero-vertical-plastik.jpg" srcset="preview-images/hero-vertical-plastik.webp" fetchpriority="high" alt="Вертикальное крепление для ледобура из PETG">
               <div class="hero-slide-price"><strong>1 050 ₽</strong><span>/ комплект</span></div>
             </div>
             <div class="hero-slide" data-zoomable data-group="hero">
               <span class="hero-slide-tag">Боковое · пластик</span>
-              <img src="bok/petg/1.webp" alt="Комплект боковых креплений PETG под углом">
+              <img src="bok/petg/1.webp" srcset="preview-images/1.webp" loading="lazy" alt="Комплект боковых креплений PETG под углом">
               <div class="hero-slide-price"><strong>1 250 ₽</strong><span>/ комплект</span></div>
             </div>
             <div class="hero-slide" data-zoomable data-group="hero">
               <span class="hero-slide-tag">Вертикальное · фанера</span>
-              <img src="hero-vertical-fanera.jpg" alt="Вертикальное крепление, фанера">
+              <img src="hero-vertical-fanera.jpg" srcset="preview-images/hero-vertical-fanera.webp" loading="lazy" alt="Вертикальное крепление из ламинированной фанеры">
               <div class="hero-slide-price"><strong>800 ₽</strong><span>/ комплект</span></div>
             </div>
             <div class="hero-slide" data-zoomable data-group="hero">
               <span class="hero-slide-tag">Боковое · фанера</span>
-              <img src="hero-bokovoe-fanera.jpg" alt="Боковое крепление, фанера">
+              <img src="hero-bokovoe-fanera.jpg" srcset="preview-images/hero-bokovoe-fanera.webp" loading="lazy" alt="Боковое крепление из ламинированной фанеры">
               <div class="hero-slide-price"><strong>950 ₽</strong><span>/ комплект</span></div>
             </div>
           </div>
@@ -537,7 +555,12 @@
 <section class="section" id="how-to-choose" style="padding-bottom:0;">
   <div class="container">
     <div class="section-head reveal" style="margin-bottom:20px;">
-      <h2 class="section-title anchor" id="details">Подробнее</h2>
+      <h2 class="section-title anchor" id="compatibility">Как подобрать крепление</h2>
+    </div>
+    <div class="mat-card compatibility">
+      <p><strong>Сани-волокуши:</strong> вертикальный вариант, бур фиксируется сверху.</p>
+      <p><strong>Снегоход или мотобуксировщик:</strong> боковой вариант. На фото ниже видно, как крепление расположено на технике.</p>
+      <p><strong>Проверьте шнек:</strong> стандартный вариант 95 мм предназначен для однозаходного шнека. Для двузаходного предусмотрен вариант 105 мм под заказ. Если сомневаетесь, <a href="#order">уточните совместимость и место установки у мастерской</a>.</p>
     </div>
   </div>
 </section>
@@ -545,7 +568,7 @@
 <section class="section" id="mount-section" style="padding-top:0;">
   <div class="container">
     <div class="section-head reveal" style="margin-bottom:24px;">
-      <h2 class="section-title anchor" id="mount" style="font-size:24px;color:var(--muted);">1. Крепление</h2>
+      <h2 class="section-title anchor" id="mount">Фото креплений и пример установки</h2>
     </div>
     <div class="mount-grid">
       <article class="mount-card reveal">
@@ -553,7 +576,7 @@
           <h3>Вертикальное крепление</h3>
           <p>Только для саней волокуш. Рогатка ставится вертикально — бур фиксируется сверху.</p>
           <div class="mount-gallery" data-gallery="v" data-count="12" data-prefix="ver/v" data-alt="Вертикальное крепление">
-            <div class="mg-track"><div class="mg-slide" data-zoomable data-group="ver"><img src="ver/v1.jpg" alt="Вертикальное крепление, фото 1"></div></div>
+            <div class="mg-track"><div class="mg-slide" data-zoomable data-group="v"><img src="ver/v1.jpg" loading="lazy" alt="Вертикальное крепление для саней-волокуш"></div></div>
             <button class="mg-arrow prev" type="button" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
             <button class="mg-arrow next" type="button" aria-label="Следующее фото"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
             <div class="mg-dots"></div>
@@ -566,7 +589,7 @@
           <h3>Боковое крепление</h3>
           <p>Для мотособак и снегоходов. Рогатка крепится сбоку — удобно для бура и инструмента.</p>
           <div class="mount-gallery" data-gallery="b" data-files="bok/petg/1.webp,bok/petg/2.webp,bok/petg/3.webp,bok/petg/4.webp,bok/petg/5.webp,bok/petg/6.webp,bok/petg/7.webp,bok/petg/8.webp,bok/petg/9.webp,bok/petg/10.webp,bok/b7.jpg,bok/b8.jpg,bok/b10.jpg,bok/b11.jpg,bok/b12.jpg" data-alt="Боковое крепление" data-video="bok/petg/detail.mp4">
-            <div class="mg-track"><div class="mg-slide" data-zoomable data-group="b"><img src="bok/petg/1.webp" alt="Комплект боковых креплений PETG под углом"></div></div>
+            <div class="mg-track"><div class="mg-slide" data-zoomable data-group="b"><img src="bok/petg/1.webp" srcset="preview-images/1.webp" loading="lazy" alt="Комплект боковых креплений PETG под углом"></div></div>
             <button class="mg-arrow prev" type="button" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
             <button class="mg-arrow next" type="button" aria-label="Следующее фото"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
             <div class="mg-dots"></div>
@@ -575,13 +598,17 @@
         </div>
       </article>
     </div>
+    <figure class="mat-card" style="margin-top:20px">
+      <img src="preview-images/b12.webp" width="509" height="520" loading="lazy" alt="Ледобур закреплён сбоку на технике" style="width:min(100%,360px);border-radius:12px">
+      <figcaption>Пример бокового размещения ледобура при перевозке.</figcaption>
+    </figure>
   </div>
 </section>
 
 <section class="section" id="material-section" style="padding-top:20px;">
   <div class="container">
     <div class="section-head reveal" style="margin-bottom:24px;">
-      <h2 class="section-title anchor" id="material" style="font-size:24px;color:var(--muted);">2. Материал</h2>
+      <h2 class="section-title anchor" id="material">PETG или ламинированная фанера</h2>
     </div>
     <div class="mat-grid">
       <article class="mat-card reveal">
@@ -605,11 +632,12 @@
 <section class="section" id="prices-section" style="padding-top:20px;">
   <div class="container">
     <div class="section-head reveal" style="margin-bottom:24px;">
-      <h2 class="section-title anchor" id="prices" style="font-size:24px;color:var(--muted);">3. Ассортимент</h2>
+      <h2 class="section-title anchor" id="prices">Комплекты и цены</h2>
+      <p class="section-sub">Цена указана за два крепления с крепежом. Сначала выберите тип установки, затем материал.</p>
     </div>
     <div class="price-grid">
-      <div class="price-card reveal">
-        <div class="pc-img-wrap" data-zoomable data-group="hero"><img src="bok/petg/2.webp" alt="Комплект боковых креплений PETG: две детали, болты, шайбы и шнуры"></div>
+      <div class="price-card reveal anchor" id="side-petg">
+        <div class="pc-img-wrap" data-zoomable data-group="hero"><img src="bok/petg/2.webp" srcset="preview-images/2.webp" loading="lazy" alt="Комплект боковых креплений PETG: две детали, болты, шайбы и шнуры"></div>
         <div class="pc-body">
           <div class="pc-type">для снегоходов и мотособак</div>
           <h3>Боковое крепление, PETG</h3>
@@ -618,8 +646,8 @@
           <button class="btn btn-primary" data-buy="side:plastik">Купить</button>
         </div>
       </div>
-      <div class="price-card reveal">
-        <div class="pc-img-wrap" data-zoomable data-group="hero"><img src="hero-bokovoe-fanera.jpg" alt="Боковое фанера"></div>
+      <div class="price-card reveal anchor" id="side-plywood">
+        <div class="pc-img-wrap" data-zoomable data-group="hero"><img src="hero-bokovoe-fanera.jpg" srcset="preview-images/hero-bokovoe-fanera.webp" loading="lazy" alt="Боковое крепление из ламинированной фанеры"></div>
         <div class="pc-body">
           <div class="pc-type">для снегоходов и мотособак</div>
           <h3>Боковое крепление, фанера</h3>
@@ -628,8 +656,8 @@
           <button class="btn btn-primary" data-buy="side:fanera">Купить</button>
         </div>
       </div>
-      <div class="price-card reveal">
-        <div class="pc-img-wrap" data-zoomable data-group="hero"><img src="hero-vertical-plastik.jpg" alt="Вертикальное пластик"></div>
+      <div class="price-card reveal anchor" id="vertical-petg">
+        <div class="pc-img-wrap" data-zoomable data-group="hero"><img src="hero-vertical-plastik.jpg" srcset="preview-images/hero-vertical-plastik.webp" loading="lazy" alt="Вертикальное крепление для саней из PETG"></div>
         <div class="pc-body">
           <div class="pc-type">для саней-волокуш</div>
           <h3>Вертикальное крепление, PETG</h3>
@@ -638,8 +666,8 @@
           <button class="btn btn-primary" data-buy="vertical:plastik">Купить</button>
         </div>
       </div>
-      <div class="price-card reveal">
-        <div class="pc-img-wrap" data-zoomable data-group="hero"><img src="hero-vertical-fanera.jpg" alt="Вертикальное фанера"></div>
+      <div class="price-card reveal anchor" id="vertical-plywood">
+        <div class="pc-img-wrap" data-zoomable data-group="hero"><img src="hero-vertical-fanera.jpg" srcset="preview-images/hero-vertical-fanera.webp" loading="lazy" alt="Вертикальное крепление для саней из ламинированной фанеры"></div>
         <div class="pc-body">
           <div class="pc-type">для саней-волокуш</div>
           <h3>Вертикальное крепление, фанера</h3>
@@ -655,8 +683,8 @@
 <section class="section" id="order">
   <div class="container">
     <div class="section-head reveal mobile-center">
-      <h2 class="section-title">Как оформить заказ</h2>
-      <p class="section-sub">Выбирайте удобный способ — мы свяжемся и всё уточним.</p>
+      <h2 class="section-title">Заказ и консультация</h2>
+      <p class="section-sub">Производственная мастерская «ЧИСТОВ», Электросталь. При консультации укажите модель ледобура, тип шнека и технику, на которую хотите поставить крепление.</p>
     </div>
 
     <div class="order-grid">
@@ -833,7 +861,7 @@
   <div class="form-modal" role="dialog" aria-modal="true" aria-labelledby="formTitle">
     <button class="form-close" id="formClose" aria-label="Закрыть">&#10005;</button>
     <h3 id="formTitle">Оформление заказа</h3>
-    <p class="form-subtitle">Оставьте имя и телефон — мы свяжемся и уточним детали.</p>
+    <p class="form-subtitle">Это тестовая форма. Заявка не отправляется.</p>
     <div class="form-selected" id="formSelected"></div>
     <form id="orderForm" novalidate>
 
@@ -857,7 +885,7 @@
         </label>
       </div>
       <button type="submit" class="form-submit" id="formSubmit" disabled>Купить</button>
-      <p class="form-after">После заказа с Вами оперативно свяжется сотрудник и уточнит детали доставки.</p>
+      <p class="form-after" id="formStatus" role="status"></p>
     </form>
   </div>
 </div>
@@ -871,7 +899,7 @@
   </div>
 </div>
 
-<div class="lightbox" id="lightbox">
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Увеличенное фото">
   <div class="lb-header">
     <span class="lb-counter" id="lbCounter"></span>
     <button class="lb-close" id="lbClose" aria-label="Закрыть">&#10005;</button>
@@ -888,6 +916,31 @@
   'use strict';
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
+  var campaign = {};
+  var query = new URLSearchParams(location.search);
+  ['source','medium','campaign','content','term'].forEach(function(field){
+    var key = 'utm_' + field;
+    if (query.has(key)) campaign[key] = query.get(key).slice(0, 120);
+  });
+  function shopEvent(name, product){
+    document.dispatchEvent(new CustomEvent('chistov:shop', {
+      detail: {name:name, product:product || null, campaign:campaign}
+    }));
+  }
+  if ('IntersectionObserver' in window){
+    var productObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (!entry.isIntersecting) return;
+        shopEvent('view_product', entry.target.querySelector('[data-buy]').dataset.buy);
+        productObserver.unobserve(entry.target);
+      });
+    }, {threshold:0.5});
+    document.querySelectorAll('.price-card').forEach(function(card){ productObserver.observe(card); });
+  }
+  document.addEventListener('click', function(e){
+    var contact = e.target.closest('a[href^="tel:"],a[href^="mailto:"],a[href^="https://t.me/"],a[href^="https://wa.me/"],a[href^="https://max.ru/"]');
+    if (contact) shopEvent('contact_click');
+  });
 
   var PRODUCTS = {
     vertical: {
@@ -985,10 +1038,11 @@
   var heroPaused = false;
   function goToSlide(index){
     currentSlide = (index + slides.length) % slides.length;
+    slides.forEach(function(slide, i){ slide.inert = i !== currentSlide; });
     track.style.transform = 'translateX(-' + (currentSlide * 100) + '%)';
     dots.forEach(function(dot, i){ dot.classList.toggle('active', i === currentSlide); });
   }
-  function startAutoplay(){ stopAutoplay(); slideInterval = setInterval(function(){ goToSlide(currentSlide + 1); }, 4000); }
+  function startAutoplay(){ stopAutoplay(); if (!heroPaused && !matchMedia('(prefers-reduced-motion: reduce)').matches) slideInterval = setInterval(function(){ goToSlide(currentSlide + 1); }, 4000); }
   function stopAutoplay(){ clearInterval(slideInterval); }
   dots.forEach(function(dot, i){
     dot.addEventListener('click', function(){ goToSlide(i); startAutoplay(); });
@@ -1005,6 +1059,7 @@
     if (dir > 0) goToSlide(currentSlide + 1); else goToSlide(currentSlide - 1);
     if (!heroPaused) startAutoplay();
   });
+  goToSlide(0);
   startAutoplay();
 
   /* Универсальный свайп */
@@ -1097,11 +1152,12 @@
 
     function go(n){
       idx = (n + count) % count;
+      Array.prototype.forEach.call(trackEl.children, function(slide, i){ slide.inert = i !== idx; });
       if (video && idx !== count - 1) video.pause();
       trackEl.style.transform = 'translateX(-' + (idx * 100) + '%)';
       dotsWrap.querySelectorAll('.mg-dot').forEach(function(d, i){ d.classList.toggle('active', i === idx); });
     }
-    function start(){ stop(); if (!video && count > 1 && !paused) timer = setInterval(function(){ go(idx + 1); }, 3500); }
+    function start(){ stop(); if (!video && count > 1 && !paused && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(function(){ go(idx + 1); }, 3500); }
     function stop(){ clearInterval(timer); }
 
     gallery.querySelectorAll('.mg-arrow.prev').forEach(function(a){
@@ -1134,6 +1190,7 @@
       });
     });
 
+    go(0);
     start();
   });
 
@@ -1187,6 +1244,7 @@
       b.addEventListener('click', function(e){
         e.stopPropagation();
         var parts = b.getAttribute('data-pick').split(':');
+        shopEvent('select_variant', b.dataset.pick);
         closeChooser();
         openForm([parts[0] + ':' + parts[1]]);
       });
@@ -1224,10 +1282,17 @@
   var fConsent = document.getElementById('fConsent');
   var consentLabel = document.getElementById('consentLabel');
   var formSelected = document.getElementById('formSelected');
+  var formStatus = document.getElementById('formStatus');
+  var selectedProduct = null;
+  var formStarted = false;
   var thanksOverlay = document.getElementById('thanksOverlay');
   var thanksClose = document.getElementById('thanksClose');
 
   function openForm(keys){
+    selectedProduct = keys && keys[0];
+    formStarted = false;
+    formStatus.textContent = '';
+    shopEvent('order_click', selectedProduct);
     var lines = (keys || []).map(function(k){
       var parts = k.split(':');
       return PRODUCTS[parts[0]][parts[1]].product;
@@ -1262,14 +1327,23 @@
     var ok = document.getElementById('fName').value.trim() && document.getElementById('fPhone').value.trim() && fConsent.checked;
     formSubmit.disabled = !ok;
   }
-  orderForm.addEventListener('input', checkValid);
+  orderForm.addEventListener('input', function(e){
+    if (!formStarted && e.target.matches('[type="text"],[type="tel"]')){
+      formStarted = true;
+      shopEvent('form_start', selectedProduct);
+    }
+    checkValid();
+  });
   orderForm.addEventListener('change', checkValid);
   fConsent.addEventListener('change', function(){
     consentLabel.classList.toggle('is-invalid', !fConsent.checked && orderForm.dataset.tried === '1');
     checkValid();
   });
 
-orderForm.addEventListener('submit', function(e){e.preventDefault(); alert('Тестовая версия: заявка не отправлена.');});
+  orderForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    formStatus.textContent = 'Тест завершён. Заявка не отправлена.';
+  });
 
   thanksClose.addEventListener('click', function(){
     thanksOverlay.classList.remove('active');
@@ -1318,6 +1392,14 @@ orderForm.addEventListener('submit', function(e){e.preventDefault(); alert('Те
 
   /* клики по хиро, ассортименту и прочим фото */
   document.querySelectorAll('[data-zoomable]').forEach(function(el){
+    el.tabIndex = 0;
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-label', 'Увеличить фото: ' + el.querySelector('img').alt);
+    el.addEventListener('keydown', function(e){
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      el.click();
+    });
     el.addEventListener('click', function(e){
       e.stopPropagation();
       if (el.closest('.mount-gallery')) return;
