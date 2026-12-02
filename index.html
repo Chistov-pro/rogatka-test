@@ -445,6 +445,15 @@
   .hero .btn-primary::before{animation:none;}
   @media(min-width:901px){.hero-start-price{order:3;}}
   @media(max-width:900px){.hero-start-price{order:3;text-align:center;width:100%;}.hero .hero-badge{order:0;}.hero .hero-actions{gap:8px;}.hero .hero-actions .btn{width:auto;max-width:100%;}}
+  /* Каталог: единая иерархия и читаемые цены */
+  #prices-section .pc-img-wrap{background:#fff;}
+  #prices-section .pc-type{color:var(--ice-dark);font-size:12px;letter-spacing:0;line-height:1.4;}
+  #prices-section .pc-body h3{font-size:17px;line-height:1.3;margin-bottom:12px;}
+  #prices-section .pc-price{font-size:28px;}
+  #prices-section .pc-note{line-height:1.6;}
+  #prices-section .price-card .btn{min-height:48px;}
+  .catalog-help{margin-top:20px;color:var(--muted);font-size:14px;}
+  .catalog-help a{color:var(--ice-dark);text-decoration:underline;text-underline-offset:3px;}
 </style>
 </head>
 <body>
@@ -641,50 +650,51 @@
   <div class="container">
     <div class="section-head reveal" style="margin-bottom:24px;">
       <h2 class="section-title anchor" id="prices">Комплекты и цены</h2>
-      <p class="section-sub">Цена указана за два крепления с крепежом. Сначала выберите тип установки, затем материал.</p>
+      <p class="section-sub">Выберите комплект под свою технику. В каждой цене уже учтены два держателя и крепёж.</p>
     </div>
     <div class="price-grid">
       <div class="price-card reveal anchor" id="side-petg">
         <div class="pc-img-wrap" data-zoomable data-group="hero"><img src="bok/petg/2.webp" srcset="preview-images/2.webp" loading="lazy" alt="Комплект боковых креплений PETG: две детали, болты, шайбы и шнуры"></div>
         <div class="pc-body">
-          <div class="pc-type">для снегоходов и мотособак</div>
-          <h3>Боковое крепление, PETG</h3>
+          <div class="pc-type">Для снегоходов и мотобуксировщиков</div>
+          <h3>Боковое крепление — пластик PETG</h3>
           <div class="pc-price">1 250 ₽<small> / комплект</small></div>
-          <div class="pc-note">2 шт + все крепления<br>Шпилька 30 мм × 8 мм</div>
-          <button class="btn btn-primary" data-buy="side:plastik">Купить</button>
+          <div class="pc-note">2 держателя + крепёж<br>Шпилька 30 × 8 мм</div>
+          <button class="btn btn-primary" data-buy="side:plastik">Заказать комплект</button>
         </div>
       </div>
       <div class="price-card reveal anchor" id="side-plywood">
         <div class="pc-img-wrap" data-zoomable data-group="hero"><img src="hero-bokovoe-fanera.jpg" srcset="preview-images/hero-bokovoe-fanera.webp" loading="lazy" alt="Боковое крепление из ламинированной фанеры"></div>
         <div class="pc-body">
-          <div class="pc-type">для снегоходов и мотособак</div>
-          <h3>Боковое крепление, фанера</h3>
+          <div class="pc-type">Для снегоходов и мотобуксировщиков</div>
+          <h3>Боковое крепление — фанера</h3>
           <div class="pc-price">950 ₽<small> / комплект</small></div>
-          <div class="pc-note">2 шт + все крепления<br>Шпилька 30 мм × 8 мм</div>
-          <button class="btn btn-primary" data-buy="side:fanera">Купить</button>
+          <div class="pc-note">2 держателя + крепёж<br>Шпилька 30 × 8 мм</div>
+          <button class="btn btn-primary" data-buy="side:fanera">Заказать комплект</button>
         </div>
       </div>
       <div class="price-card reveal anchor" id="vertical-petg">
         <div class="pc-img-wrap" data-zoomable data-group="hero"><img src="hero-vertical-plastik.jpg" srcset="preview-images/hero-vertical-plastik.webp" loading="lazy" alt="Вертикальное крепление для саней из PETG"></div>
         <div class="pc-body">
-          <div class="pc-type">для саней-волокуш</div>
-          <h3>Вертикальное крепление, PETG</h3>
+          <div class="pc-type">Для саней-волокуш</div>
+          <h3>Вертикальное крепление — пластик PETG</h3>
           <div class="pc-price">1 050 ₽<small> / комплект</small></div>
-          <div class="pc-note">2 шт + все крепления<br>Шпилька 30 мм × 8 мм</div>
-          <button class="btn btn-primary" data-buy="vertical:plastik">Купить</button>
+          <div class="pc-note">2 держателя + крепёж<br>Шпилька 30 × 8 мм</div>
+          <button class="btn btn-primary" data-buy="vertical:plastik">Заказать комплект</button>
         </div>
       </div>
       <div class="price-card reveal anchor" id="vertical-plywood">
         <div class="pc-img-wrap" data-zoomable data-group="hero"><img src="hero-vertical-fanera.jpg" srcset="preview-images/hero-vertical-fanera.webp" loading="lazy" alt="Вертикальное крепление для саней из ламинированной фанеры"></div>
         <div class="pc-body">
-          <div class="pc-type">для саней-волокуш</div>
-          <h3>Вертикальное крепление, фанера</h3>
+          <div class="pc-type">Для саней-волокуш</div>
+          <h3>Вертикальное крепление — фанера</h3>
           <div class="pc-price">800 ₽<small> / комплект</small></div>
-          <div class="pc-note">2 шт + все крепления<br>Шпилька 30 мм × 8 мм</div>
-          <button class="btn btn-primary" data-buy="vertical:fanera">Купить</button>
+          <div class="pc-note">2 держателя + крепёж<br>Шпилька 30 × 8 мм</div>
+          <button class="btn btn-primary" data-buy="vertical:fanera">Заказать комплект</button>
         </div>
       </div>
     </div>
+    <p class="catalog-help">Не уверены, какой комплект подойдёт? <a href="#compatibility">Проверьте совместимость</a> или <a href="#order">обратитесь за консультацией</a>.</p>
   </div>
 </section>
 
