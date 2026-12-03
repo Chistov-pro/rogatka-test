@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <title>Купить крепления для ледобура (рогатки) — от 950 ₽ | ЧИСТОВ</title>
 <meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="form-action 'none'">
 <link rel="icon" href="favicon.png" type="image/png">
 <meta name="description" content="Крепления-рогатки для ледобура на сани-волокуши, снегоход и мотобуксировщик. Боковые и вертикальные комплекты из PETG и фанеры от 950 ₽. От производителя.">
 <meta property="og:type" content="website">
@@ -807,7 +808,7 @@
     </div>
     <div class="mat-card reveal">
       <h3>Способы оплаты</h3>
-      <p><strong>Безналично</strong> — СБП по QR-коду или по ссылке<br><strong>Наличными</strong> — при получении на производстве в Электростали</p>
+      <p><strong>100% предоплата</strong> после согласования заказа по банковской ссылке или QR-коду. Предусмотрены электронные кассовые чеки.</p>
       <div class="mat-note">Условия возврата зависят от товара и способа покупки. Ваши права сохраняются в соответствии с законодательством РФ.</div>
     </div>
   </div>
@@ -820,7 +821,7 @@
     </div>
     <div class="mat-card reveal">
       <h3>Самовывоз и доставка</h3>
-      <p><strong>Самовывоз:</strong> Электросталь, ул. Пионерская, 24<br><strong>OZON</strong> доставка в пункт выдачи, оплачивается отдельно по тарифам OZON — ориентировочно ~200 ₽<br><strong>Курьером Яндекс доставки:</strong> оплачивается отдельно по тарифам сервиса доставки</p>
+      <p><strong>Самовывоз:</strong> Электросталь, ул. Пионерская, 24, по предварительной договорённости.<br><strong>Ozon Доставка:</strong> стоимость и срок согласуются до оплаты.</p>
       <div class="mat-note">Срок отправки и точную стоимость доставки уточним при оформлении заказа.</div>
     </div>
   </div>
@@ -904,7 +905,14 @@
     </div>
     <div class="footer-bottom">
       <div>© <span id="year"></span> ЧИСТОВ · Производственная мастерская · Все права защищены</div>
-      <div><a href="privacy.html">Политика конфиденциальности</a></div>
+      <div>
+        <a href="privacy.html">Политика обработки персональных данных</a> ·
+        <a href="consent.html">Согласие</a> ·
+        <a href="offer.html">Публичная оферта</a> ·
+        <a href="terms.html">Оплата, доставка и возврат</a> ·
+        <a href="terms.html#claims">Претензии</a> ·
+        <a href="seller.html">О продавце</a>
+      </div>
     </div>
   </div>
 </footer>
@@ -930,7 +938,7 @@
     <h3 id="formTitle">Оформление заказа</h3>
     <p class="form-subtitle">Это тестовая форма. Заявка не отправляется.</p>
     <div class="form-selected" id="formSelected"></div>
-    <form id="orderForm" novalidate>
+    <form id="orderForm" method="post" novalidate>
 
   <input type="hidden" name="subject" value="Новый заказ с сайта всерогатки.рф">
       <div class="form-warning">
@@ -959,9 +967,10 @@
       <div class="form-consent">
         <label class="form-consent-label" id="consentLabel">
           <input type="checkbox" id="fConsent" name="consent" required>
-          <span>Согласен на обработку персональных данных и принимаю <a href="privacy.html" target="_blank" rel="noreferrer noopener">политику конфиденциальности</a></span>
+          <span>Даю <a href="consent.html" target="_blank" rel="noreferrer noopener">согласие на обработку персональных данных</a>.</span>
         </label>
       </div>
+      <p class="form-after"><a href="privacy.html" target="_blank" rel="noreferrer noopener">Политика обработки персональных данных</a></p>
       <button type="submit" class="form-submit" id="formSubmit" disabled>Отправить заявку</button>
       <p class="form-after" id="formStatus" role="status"></p>
     </form>

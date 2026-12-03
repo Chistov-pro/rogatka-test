@@ -1,0 +1,10 @@
+{
+  "name": "chistov-order-intake",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "test": "node --test" },
+  "dependencies": {
+    "nodemailer": "10.6.3",
+    "pg": "8.20.0"
+  }
+}
