@@ -308,15 +308,10 @@
   .form-consent-label.is-invalid{color:#DC2626;}
   .form-consent-label.is-invalid input[type="checkbox"]{outline:2px solid #DC2626;outline-offset:2px;border-radius:3px;}
   .form-after{font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:14px;text-align:center;}
-  .form-size{border:1px solid var(--line);border-radius:12px;padding:8px 12px 12px;margin:12px 0;}
-  .form-size label{display:flex;align-items:center;gap:8px;min-height:44px;}
-  .form-size legend{font-weight:700;padding:0 4px;}
   .form-overlay,.chooser-overlay{padding-bottom:54px;}
   .form-modal,.chooser{max-height:100%;}
   .float-phone{bottom:48px;}
   .btn-primary::before,.form-submit::before{display:none;}
-  .form-warning{background:#FFF4EC;border:1px solid #FFD9C2;border-radius:10px;padding:12px 14px;font-size:12.5px;line-height:1.45;color:#8A3B0C;display:flex;gap:10px;align-items:flex-start;margin-bottom:16px;}
-  .form-warning svg{width:18px;height:18px;fill:none;stroke:var(--accent-dark);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;margin-top:1px;}
   .thanks-overlay{display:none;position:fixed;inset:0;background:rgba(14,34,51,.55);z-index:10001;justify-content:center;align-items:center;padding:20px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
   .thanks-overlay.active{display:flex;}
   .thanks-modal{position:relative;background:var(--card);border-radius:20px;padding:44px 36px 36px;max-width:460px;width:100%;text-align:center;box-shadow:0 30px 80px rgba(14,34,51,.4);animation:thanksPop .35s cubic-bezier(.2,.8,.2,1);}
@@ -941,15 +936,12 @@
     <form id="orderForm" method="post" novalidate>
 
   <input type="hidden" name="subject" value="Новый заказ с сайта всерогатки.рф">
-      <div class="form-warning">
-        <svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
-        <div>Размер 105 мм изготавливается под заказ. Совместимость и стоимость уточняются в мастерской.</div>
-      </div>
-      <fieldset class="form-size">
-        <legend>Размер крепления</legend>
-        <label><input type="radio" name="size" value="95" required> 95 мм · однозаходный шнек</label>
-        <label><input type="radio" name="size" value="105" required> 105 мм · двузаходный шнек</label>
-      </fieldset>
+      <input type="hidden" name="product">
+      <input type="hidden" name="productTitle">
+      <input type="hidden" name="mountType">
+      <input type="hidden" name="material">
+      <input type="hidden" name="size">
+      <input type="hidden" name="unitPrice">
       <div class="form-group">
         <label for="fQuantity">Количество комплектов</label>
         <input type="number" id="fQuantity" name="quantity" min="1" step="1" value="1" inputmode="numeric" required>
@@ -1031,14 +1023,22 @@
   });
   var currency = new Intl.NumberFormat('ru-RU');
   function rubles(amount){ return currency.format(amount) + ' ₽'; }
+  function offerPrice(id){
+    var offer = offers[id];
+    var price = Number(offer && offer.price);
+    return Number.isSafeInteger(price) && price > 0 ? price : null;
+  }
+  function productPriceText(price){
+    return price === null ? 'Стоимость уточняется' : rubles(price);
+  }
   var PRODUCTS = {
     vertical: {
-      plastik: { title:'Вертикальное крепление, PETG', sub:'для саней-волокуш', price:Number(offers['vertical-petg'].price), img:'hero-vertical-plastik.jpg' },
-      fanera:  { title:'Вертикальное крепление, фанера', sub:'для саней-волокуш', price:Number(offers['vertical-plywood'].price), img:'hero-vertical-fanera.jpg' }
+      plastik: { title:'Вертикальное крепление, PETG', sub:'для саней-волокуш', material:'PETG', size:95, price:offerPrice('vertical-petg'), img:'hero-vertical-plastik.jpg' },
+      fanera:  { title:'Вертикальное крепление, фанера', sub:'для саней-волокуш', material:'Ламинированная фанера', size:95, price:offerPrice('vertical-plywood'), img:'hero-vertical-fanera.jpg' }
     },
     side: {
-      plastik: { title:'Боковое крепление, PETG', sub:'для снегоходов и мотособак', price:Number(offers['side-petg'].price), img:'bok/petg/2.webp' },
-      fanera:  { title:'Боковое крепление, фанера', sub:'для снегоходов и мотособак', price:Number(offers['side-plywood'].price), img:'bok/plywood/kit.webp' }
+      plastik: { title:'Боковое крепление, PETG', sub:'для снегоходов и мотособак', material:'PETG', size:95, price:offerPrice('side-petg'), img:'bok/petg/2.webp' },
+      fanera:  { title:'Боковое крепление, фанера', sub:'для снегоходов и мотособак', material:'Ламинированная фанера', size:95, price:offerPrice('side-plywood'), img:'bok/plywood/kit.webp' }
     }
   };
 
@@ -1293,7 +1293,7 @@
       '<div class="cc-img"><img src="' + p.img + '" alt="' + p.title + '"></div>' +
       '<div class="cc-body">' +
         '<div class="cc-name">' + (mat === 'plastik' ? 'Пластик' : 'Фанера') + '</div>' +
-        '<div class="cc-price">' + rubles(p.price) + '<small> / комплект + все крепления</small></div>' +
+        '<div class="cc-price">' + productPriceText(p.price) + '<small> / комплект + все крепления</small></div>' +
         '<button class="btn btn-primary" data-pick="' + key + '">Выбрать</button>' +
       '</div>' +
     '</div>';
@@ -1327,10 +1327,9 @@
     chooserBody.querySelectorAll('[data-pick]').forEach(function(b){
       b.addEventListener('click', function(e){
         e.stopPropagation();
-        var parts = b.getAttribute('data-pick').split(':');
         shopEvent('select_variant', b.dataset.pick);
         closeChooser();
-        openForm([parts[0] + ':' + parts[1]]);
+        openForm(b.dataset.pick);
       });
     });
   }
@@ -1353,7 +1352,7 @@
     b.addEventListener('click', function(e){
       e.preventDefault();
       shopEvent('select_variant', b.dataset.buy);
-      openForm([b.dataset.buy]);
+      openForm(b.dataset.buy);
     });
   });
   if (chooserClose) chooserClose.addEventListener('click', closeChooser);
@@ -1372,26 +1371,33 @@
   var phoneHint = document.getElementById('phoneHint');
   var quantity = document.getElementById('fQuantity');
   var formTotal = document.getElementById('formTotal');
-  var unitPrice = 0;
+  var unitPrice = null;
   var selectedProduct = null;
   var formStarted = false;
   var thanksOverlay = document.getElementById('thanksOverlay');
   var thanksClose = document.getElementById('thanksClose');
 
-  function openForm(keys){
-    selectedProduct = keys && keys[0];
+  function openForm(key){
+    selectedProduct = key;
     var parts = selectedProduct.split(':');
     var product = PRODUCTS[parts[0]][parts[1]];
     unitPrice = product.price;
     formStarted = false;
     orderForm.reset();
+    orderForm.elements.product.value = key;
+    orderForm.elements.productTitle.value = product.title;
+    orderForm.elements.mountType.value = parts[0] === 'side' ? 'Боковое' : 'Вертикальное';
+    orderForm.elements.material.value = product.material;
+    orderForm.elements.size.value = product.size;
+    orderForm.elements.unitPrice.value = unitPrice === null ? '' : unitPrice;
     phoneHint.hidden = true;
     phone.removeAttribute('aria-invalid');
     checkValid();
     formStatus.textContent = '';
     shopEvent('order_click', selectedProduct);
-    formSelected.textContent = product.title + ' — ' + rubles(unitPrice) + ' / комплект (95 мм)';
-    if (keys && keys.indexOf('side:plastik') !== -1){
+    formSelected.textContent = product.title + ' (' + product.size + ' мм) — ' +
+      productPriceText(unitPrice) + (unitPrice === null ? '' : ' / комплект');
+    if (key === 'side:plastik'){
       var photo = document.createElement('img');
       photo.src = PRODUCTS.side.plastik.img;
       photo.alt = '';
@@ -1423,13 +1429,14 @@
     phoneHint.hidden = !phone.value.trim() || valid;
     phone.setAttribute('aria-describedby', 'phoneHint');
     phone.setAttribute('aria-invalid', String(!phoneHint.hidden));
-    var size = orderForm.elements.size.value;
-    var total = unitPrice * quantity.valueAsNumber;
-    var validQuantity = quantity.validity.valid && Number.isSafeInteger(total) && total > 0;
+    var count = quantity.valueAsNumber;
+    var total = unitPrice === null ? null : unitPrice * count;
+    var validQuantity = quantity.validity.valid && Number.isSafeInteger(count) &&
+      (total === null || Number.isSafeInteger(total));
     formTotal.textContent = !validQuantity ? 'Укажите целое количество комплектов.' :
-      size === '105' ? 'Стоимость комплекта 105 мм уточняется в мастерской.' :
-      'Итого за комплекты 95 мм: ' + rubles(total);
-    formSubmit.disabled = !valid || !validQuantity || !fConsent.checked || !size;
+      total === null ? 'Стоимость уточняется' :
+      'Итого: ' + rubles(total);
+    formSubmit.disabled = !valid || !validQuantity || !fConsent.checked || !selectedProduct;
   }
   orderForm.addEventListener('input', function(e){
     if (!formStarted && e.target.matches('[type="text"],[type="tel"]')){
@@ -1438,10 +1445,7 @@
     }
     checkValid();
   });
-  orderForm.addEventListener('change', function(e){
-    if (e.target.name === 'size') shopEvent('select_size', selectedProduct, e.target.value);
-    checkValid();
-  });
+  orderForm.addEventListener('change', checkValid);
   fConsent.addEventListener('change', function(){
     consentLabel.classList.toggle('is-invalid', !fConsent.checked && orderForm.dataset.tried === '1');
     checkValid();
