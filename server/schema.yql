@@ -1,0 +1,21 @@
+CREATE TABLE quote_requests (
+    id Utf8 NOT NULL,
+    created_at Timestamp NOT NULL,
+    expires_at Timestamp NOT NULL,
+    phone Utf8 NOT NULL,
+    customer_name Utf8,
+    product Utf8 NOT NULL,
+    size_mm Uint32 NOT NULL,
+    quantity Uint32 NOT NULL,
+    consent_version Utf8 NOT NULL,
+    mail_state Utf8 NOT NULL,
+    telegram_state Utf8 NOT NULL,
+    PRIMARY KEY (id)
+) WITH (TTL = Interval("PT0S") ON expires_at);
+
+CREATE TABLE quote_limits (
+    entry_key Utf8 NOT NULL,
+    hits Uint32 NOT NULL,
+    expires_at Timestamp NOT NULL,
+    PRIMARY KEY (entry_key)
+) WITH (TTL = Interval("PT0S") ON expires_at);

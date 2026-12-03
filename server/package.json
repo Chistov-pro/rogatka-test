@@ -5,6 +5,6 @@
   "scripts": { "test": "node --test" },
   "dependencies": {
     "nodemailer": "10.6.3",
-    "pg": "8.20.0"
+    "ydb-sdk": "5.11.1"
   }
 }

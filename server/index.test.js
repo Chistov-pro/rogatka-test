@@ -1,11 +1,12 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const {handler, makeHandler, makeStore} = require('./index');
+const {handler, makeHandler} = require('./index');
+const {makeStore} = require('./ydb-store');
 
 const origin = 'https://test.invalid';
 const payload = {name: 'Тест', phone: '80000000000', product: 'side:plastik',
-  size: 95, quantity: 1, consent: true, consentVersion: '2026-12-03'};
+  size: 95, quantity: 1, consent: true, consentVersion: '2026-12-03-quote'};
 const event = (changes = {}) => ({httpMethod: 'POST', headers: {origin, 'content-type': 'application/json'},
   body: JSON.stringify({...payload, ...changes})});
 
@@ -59,17 +60,59 @@ test('SMTP failure leaves recorded order for review and skips Telegram', async (
   assert.deepEqual(calls[1], ['test-id', 'mail', 'review']);
   assert.equal(calls.length, 2);
 });
-test('store uses transaction and parameterized insert', async () => {
-  const sql = [];
-  const db = {query: async (q, args) => {
-    sql.push([q, args]);
-    return {rowCount: 0, rows: [{total: '0', phone: '0'}]};
-  }, release() {}};
-  const store = makeStore({connect: async () => db}, 'test-key', 30);
-  await store.accept({...payload, phone: '+70000000000'});
-  assert.equal(sql[0][0], 'BEGIN');
-  assert.match(sql[1][0], /pg_advisory_xact_lock/);
-  assert.equal(sql.at(-2)[1][1], '+70000000000');
-  assert(!sql.at(-2)[0].includes('+70000000000'));
-  assert.equal(sql.at(-1)[0], 'COMMIT');
+function storeHarness({counts = [], duplicate = false, failInsert = false} = {}) {
+  const calls = [];
+  const session = {
+    beginTransaction: async settings => { calls.push(['begin', settings]); return {id: 'tx'}; },
+    rollbackTransaction: async tx => { calls.push(['rollback', tx]); },
+    commitTransaction: async tx => { calls.push(['commit', tx]); },
+    executeQuery: async (query, params, tx) => {
+      calls.push([query, params, tx]);
+      if (query.includes('SELECT entry_key')) {
+        return {resultSets: [counts.map(([key, hits]) => ({entry_key: params[key], hits})), duplicate ? [{}] : []]};
+      }
+      if (failInsert && query.includes('INSERT INTO quote_requests')) throw Error('unavailable');
+    }
+  };
+  const client = {withSessionRetry: callback => callback(session), withSession: callback => callback(session)};
+  const identity = value => value;
+  const sdk = {TypedValues: {utf8: identity, timestamp: identity, uint32: identity,
+    optional: identity, optionalNull: () => null}, Types: {UTF8: 'Utf8'}, TypedData: {createNativeObjects: identity}};
+  const now = Date.parse('2026-12-03T08:30:00Z');
+  return {calls, now, store: makeStore(client, sdk, {secret: 'test-key', retentionDays: 7, clock: () => now})};
+}
+
+test('YDB serializable transaction writes request and guard keys with expiration', async () => {
+  const {store, calls, now} = storeHarness();
+  const result = await store.accept({...payload, phone: '+70000000000'}, payload.consentVersion);
+  assert.match(result.id, /^[0-9a-f-]{36}$/);
+  assert.deepEqual(calls[0], ['begin', {serializableReadWrite: {}}]);
+  const [query, params, tx] = calls[2];
+  assert.match(query, /INSERT INTO quote_requests/);
+  assert(!query.includes('+70000000000'));
+  assert.equal(params.$contact, '+70000000000');
+  assert.equal(+params.$expires, now + 7 * 86400000);
+  assert.equal(params.$version, payload.consentVersion);
+  assert.deepEqual(tx, {txId: 'tx'});
+  assert.equal(+calls[3][1].$dedupExpires, now + 15 * 60000);
+  assert(!JSON.stringify(calls[3][1]).includes('+70000000000'));
+  assert.deepEqual(calls.at(-1), ['commit', {txId: 'tx'}]);
+});
+test('YDB rolls back duplicates, both thresholds and failed insert', async () => {
+  for (const [options, expected] of [[{duplicate: true}, {duplicate: true}],
+    [{counts: [['$global', 30]]}, {limited: true}], [{counts: [['$phone', 3]]}, {limited: true}]]) {
+    const {store, calls} = storeHarness(options);
+    assert.deepEqual(await store.accept(payload, payload.consentVersion), expected);
+    assert.equal(calls.length, 3);
+    assert.equal(calls.at(-1)[0], 'rollback');
+  }
+  const {store, calls} = storeHarness({failInsert: true});
+  await assert.rejects(() => store.accept(payload, payload.consentVersion));
+  assert.equal(calls.at(-1)[0], 'rollback');
+});
+test('status updates cannot create or resurrect rows', async () => {
+  const {store, calls} = storeHarness();
+  await store.mark('id', 'mail', 'review');
+  assert.match(calls[0][0], /UPDATE quote_requests SET mail_state.*expires_at/s);
+  assert.deepEqual(calls[0][1], {$id: 'id', $state: 'review'});
 });
