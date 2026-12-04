@@ -75,6 +75,8 @@
   .header-messengers span{margin-right:3px;}
   .header-messenger{display:grid;place-items:center;width:34px;height:32px;border-radius:7px;transition:background .25s ease;}
   .header-messenger img{width:18px;height:18px;object-fit:contain;}
+  .header-messenger img[src="logo/Telegram.png"]{width:24px;height:24px;}
+  .header-messenger img[src="logo/WA.png"]{width:26px;height:26px;}
   .header-messenger:hover,.header-messenger:focus-visible{background:var(--frost);}
   .header-messenger:focus-visible{outline:2px solid var(--ice-dark);outline-offset:-2px;}
   .header-action-item svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
@@ -374,6 +376,13 @@
     .chooser-card .cc-name{font-size:14px;margin-bottom:6px;}
     .chooser-card .cc-price{font-size:19px;}
     .chooser-card .btn{margin-top:10px;}
+  }
+
+  @media (1080px < width <= 1180px){
+    .header .container{gap:10px;}
+    .nav-menu{gap:4px;}
+    .nav-menu a{padding-inline:6px;}
+    .header-actions{gap:6px;}
   }
 
   /* ПЛАНШЕТ / МОБИЛЬНЫЙ */
