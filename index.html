@@ -71,7 +71,12 @@
   .header-actions{display:flex;align-items:center;gap:10px;}
   .header-action-item{display:flex;align-items:center;gap:7px;padding:8px 12px;border-radius:10px;font-family:inherit;font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--text);background:none;border:1px solid var(--line);cursor:pointer;transition:all .25s ease;}
   .header-action-item:hover{background:var(--frost);border-color:var(--ice-light);color:var(--ice-dark);}
-  .header-action-item img{height:20px;width:auto;display:block;}
+  .header-messengers{display:flex;align-items:center;gap:3px;padding:2px 4px 2px 10px;border:1px solid var(--line);border-radius:10px;font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;}
+  .header-messengers span{margin-right:3px;}
+  .header-messenger{display:grid;place-items:center;width:34px;height:32px;border-radius:7px;transition:background .25s ease;}
+  .header-messenger img{width:18px;height:18px;object-fit:contain;}
+  .header-messenger:hover,.header-messenger:focus-visible{background:var(--frost);}
+  .header-messenger:focus-visible{outline:2px solid var(--ice-dark);outline-offset:-2px;}
   .header-action-item svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
   .menu-toggle{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:42px;height:42px;background:transparent;border:none;cursor:pointer;padding:0;flex-shrink:0;z-index:1100;}
   .menu-toggle span{display:block;height:2.5px;width:22px;background:var(--text);border-radius:3px;transition:all .3s ease;}
@@ -524,9 +529,12 @@
       <a href="#faq">Вопросы</a>
     </nav>
     <div class="header-actions">
-      <a href="https://max.ru/u/f9LHodD0cOLiLQxALDD88o6L8XCD14FWQlPVTH_J8rmgT9sYYdNVJjuifXg" class="header-action-item" target="_blank" rel="noreferrer noopener">
-        <img src="logo/Max_dark.png" alt="MAX"><span>Написать</span>
-      </a>
+      <div class="header-messengers" role="group" aria-labelledby="headerMessengerLabel">
+        <span id="headerMessengerLabel">Написать</span>
+        <a href="https://max.ru/u/f9LHodD0cOLiLQxALDD88o6L8XCD14FWQlPVTH_J8rmgT9sYYdNVJjuifXg" class="header-messenger" target="_blank" rel="noreferrer noopener" title="MAX" aria-label="MAX"><img src="logo/Max_dark.png" width="18" height="18" alt=""></a>
+        <a href="https://t.me/V_CHISTOV" class="header-messenger" target="_blank" rel="noreferrer noopener" title="Telegram" aria-label="Telegram"><img src="logo/Telegram.png" width="18" height="18" alt=""></a>
+        <a href="https://wa.me/79296215215" class="header-messenger" target="_blank" rel="noreferrer noopener" title="WhatsApp" aria-label="WhatsApp"><img src="logo/WA.png" width="18" height="18" alt=""></a>
+      </div>
       <a href="tel:+79296215215" class="header-action-item">
         <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
         <span>+7 929 621 52 15</span>
