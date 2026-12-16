@@ -1,0 +1,27 @@
+#analytics-consent {
+  position: fixed;
+  z-index: 2200;
+  bottom: 3rem;
+  left: 1rem;
+  width: min(28rem, calc(100% - 2rem));
+  padding: 1rem;
+  border: 1px solid #dce7f0;
+  border-radius: 16px;
+  background: #fff;
+  color: #0e2233;
+  box-shadow: 0 8px 32px #0e223329;
+  font-size: .9rem;
+}
+#analytics-consent p { margin: 0 0 .75rem; }
+#analytics-consent a { color: #1b5fa8; text-decoration: underline; }
+#analytics-consent button, #analytics-settings {
+  padding: .5rem .85rem;
+  border: 1px solid #1b5fa8;
+  border-radius: 999px;
+  background: white;
+  color: #1b5fa8;
+  font: inherit;
+  cursor: pointer;
+}
+#analytics-consent [data-consent="accepted"] { background: #1b5fa8; color: white; }
+#analytics-settings { position: relative; z-index: 1; margin: .75rem 1rem 3rem; }

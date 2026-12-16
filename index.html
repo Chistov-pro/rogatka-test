@@ -1079,32 +1079,20 @@
     if (event.target === contactDialog) contactDialog.close();
   });
 </script>
-<script src="analytics.js"></script>
+<button type="button" id="analytics-settings" aria-controls="analytics-consent">Настройки cookies</button>
+<aside id="analytics-consent" aria-label="Аналитические cookies" hidden>
+  <p>Разрешить аналитику для оценки просмотров товаров и использования контактов? Здесь работает локальная имитация Метрики. <a href="privacy.html#analytics">Политика конфиденциальности</a></p>
+  <button type="button" data-consent="accepted">Принять</button>
+  <button type="button" data-consent="rejected">Отклонить</button>
+</aside>
+<link rel="stylesheet" href="analytics.css">
+<script src="analytics.js" defer></script>
 <script>
 (function(){
   'use strict';
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
-  var shopEvent = window.ChistovShop ? window.ChistovShop.track : function(){};
-  if ('IntersectionObserver' in window){
-    var productObserver = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if (entry.intersectionRatio < 0.5) return;
-        shopEvent('view_product', entry.target.querySelector('[data-buy]').dataset.buy);
-        productObserver.unobserve(entry.target);
-      });
-    }, {threshold:0.5});
-    document.querySelectorAll('.price-card').forEach(function(card){ productObserver.observe(card); });
-  }
-  document.addEventListener('click', function(e){
-    var link = e.target.closest('a[href]');
-    if (!link) return;
-    var href = link.getAttribute('href');
-    if (href.startsWith('tel:')) shopEvent('phone_click');
-    if (/^https:\/\/(t\.me|wa\.me|max\.ru)\//.test(href)) shopEvent('messenger_click');
-    if (href === '#order' || href.startsWith('mailto:')) shopEvent('contacts_click');
-    if (href === '#compatibility') shopEvent('check_compatibility');
-  });
+  function shopEvent(name){ window.ChistovShop?.track(name); }
 
   var offers = {};
   JSON.parse(document.getElementById('catalogData').textContent)['@graph'].forEach(function(item){

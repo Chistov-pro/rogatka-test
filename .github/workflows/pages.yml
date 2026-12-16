@@ -28,7 +28,7 @@ jobs:
       - name: Stage public files
         run: |
           mkdir -p public
-          git archive HEAD -- '*.html' legal.css analytics.js favicon.png cta-bg.jpg 'hero-*.jpg' bok logo preview-images ver | tar -x -C public
+          git archive HEAD -- '*.html' legal.css analytics.css analytics.js favicon.png cta-bg.jpg 'hero-*.jpg' bok logo preview-images ver | tar -x -C public
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
