@@ -5,27 +5,34 @@
   const panel = document.querySelector('#analytics-consent');
   const settings = document.querySelector('#analytics-settings');
   const viewed = new Set();
+  const products = new Set(['side:plastik', 'side:fanera', 'vertical:plastik', 'vertical:fanera']);
+  function modelOf(card) {
+    return card.querySelector('[data-buy]')?.dataset.buy;
+  }
   let choice;
   try { choice = localStorage.getItem(key); } catch { /* Storage may be disabled. */ }
   let initialized = false;
 
   // Local mock. The event detail deliberately excludes URLs, referrers and form data.
-  function mock(command, goal) {
-    const detail = Object.freeze({counter, command, ...(goal ? {goal} : {})});
-    document.dispatchEvent(new CustomEvent('chistov:metrika-mock', {detail}));
+  function mock(command, goal, product) {
+    const detail = {counter, command};
+    if (goal) detail.goal = goal;
+    if (goal === 'product_view' && products.has(product)) detail.product = product;
+    document.dispatchEvent(new CustomEvent('chistov:metrika-mock', {detail: Object.freeze(detail)}));
   }
 
-  function goal(name) {
-    if (choice === 'accepted' && initialized) mock('reachGoal', name);
+  function goal(name, product) {
+    if (choice === 'accepted' && initialized) mock('reachGoal', name, product);
   }
 
-  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+  const observer = typeof window.IntersectionObserver === 'function' ? new IntersectionObserver(entries => {
     if (choice !== 'accepted') return;
     for (const entry of entries) {
-      if (entry.intersectionRatio < 0.5 || viewed.has(entry.target)) continue;
-      viewed.add(entry.target);
+      const product = modelOf(entry.target);
+      if (entry.intersectionRatio < 0.5 || !products.has(product) || viewed.has(product)) continue;
+      viewed.add(product);
       observer.unobserve(entry.target);
-      goal('product_view');
+      goal('product_view', product);
     }
   }, {threshold: 0.5}) : null;
 
@@ -56,7 +63,8 @@
         mock('init');
       }
       document.querySelectorAll('.price-card').forEach(card => {
-        if (!viewed.has(card)) observer?.observe(card);
+        const product = modelOf(card);
+        if (products.has(product) && !viewed.has(product)) observer?.observe(card);
       });
     } else if (choice === 'rejected') {
       removeAnalyticsCookies();
@@ -78,7 +86,10 @@
   });
   window.addEventListener('storage', event => {
     if (event.key !== key && event.key !== null) return;
-    choice = event.newValue;
+    try {
+      if (event.storageArea !== localStorage) return;
+      choice = localStorage.getItem(key);
+    } catch { return; }
     applyChoice();
   });
 
@@ -87,6 +98,7 @@
     if (/^tel:/i.test(href)) goal('phone_click');
     else if (/^mailto:/i.test(href)) goal('email_click');
     else if (/^https:\/\/t\.me\//i.test(href)) goal('telegram_click');
+    else if (/^https:\/\/wa\.me(?:[/?#]|$)/i.test(href)) goal('whatsapp_click');
     else if (/^https:\/\/max\.ru\//i.test(href)) goal('max_click');
   });
 
